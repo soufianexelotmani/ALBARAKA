@@ -2,8 +2,6 @@
 
 Site de location courte durée à Nador, version **V4.0**.
 
-🌐 **Site en ligne :** [https://immobilier-albaraka-nador.netlify.app/](https://immobilier-albaraka-nador.netlify.app/)
-
 ## À propos
 
 - Site trilingue français, anglais et arabe (avec affichage droite à gauche).
