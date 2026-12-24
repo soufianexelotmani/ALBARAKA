@@ -1,2 +1,7 @@
-# Local Netlify folder
-.netlify
+# Racine locale
+**/.netlify/
+
+# Archives et aperçus conservés hors dépôt
+/*.zip
+/Al-Baraka-V4-mobile.png
+/qr-albaraka-v4.0.png
