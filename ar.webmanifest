@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Immobilier Al Baraka",
+  "short_name": "Al Baraka",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ar/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#7a1040",
+  "background_color": "#fefdf9",
+  "icons": [
+    {
+      "src": "/ab-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/ab-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

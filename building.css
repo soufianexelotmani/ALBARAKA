@@ -1,0 +1,63 @@
+#house{position:relative;padding-top:16px;background:url(scene.svg) center bottom/100% 100% no-repeat}
+.floor,.base{width:71%;margin:auto;position:relative;display:flex;justify-content:center;background:linear-gradient(90deg,#c1a888,#f9eedc 7%,#ac9379 22%,#ac9379 78%,#f3e4cf 94%,#bea991);box-shadow:inset 0 13px 10px #50361855}
+.floor{height:clamp(102px,8.8vw,133px)}
+.floor:first-child:before{content:"";position:absolute;width:102%;height:10px;top:-10px;background:#f2dfc3;border-top:4px solid #ac9379}
+.unit{position:relative;width:31%;display:grid;place-items:center;background:repeating-linear-gradient(#ac96712b 0 1px,transparent 1px 23px),linear-gradient(100deg,#fff6e5,#efdec4)}
+.unit+.unit{box-shadow:-9px 0 #baa488,-15px 0 12px #67472644;transform:translateY(-1px)}
+.floor:first-child .unit+.unit:before{content:"";position:absolute;inset:-24px 0 auto;height:24px;background:#f9edda;border-top:4px solid #b29a80;box-shadow:-9px 0 #baa488}
+.unit button{width:70%;height:64%;border:4px solid #fff8ec;box-shadow:0 3px 0 #b59f85,0 5px 6px #61462b55,inset 3px 5px 5px #38291e66;background:linear-gradient(115deg,#537282 35%,#ffffff23 36% 48%,transparent 49%),linear-gradient(90deg,#64828f 49%,#efe3cc 49% 51%,#587380 51%);padding:0}
+.unit button:hover{transform:translateY(-3px)}
+.unit strong{display:inline-block;padding:5px 13px;background:#fffaf1;border:1px solid #b28a44;border-radius:6px;box-shadow:0 2px 5px #30262255}
+.balcony{width:19%;position:relative;background:linear-gradient(90deg,#425762 46%,#e9dac4 47% 53%,#637a83 54%);border:10px solid #cfbca3;border-bottom:0}
+.balcony:after{content:"";position:absolute;inset:48% -15px 0;background:linear-gradient(115deg,#aecad4ce 45%,#dcebf0cf 46% 55%,#9ebbc7db 56%);border:3px solid #f1ece2;border-bottom:17px solid #b59a7c;box-shadow:0 5px 4px #57463055}
+.base{border-top:3px solid #e8ddcb;background:linear-gradient(#ae9f8f,#d0c2ae);justify-content:space-evenly;align-items:end}
+.base:before,.base:after{content:"";width:21%;height:75%;background:repeating-linear-gradient(#a69887 0 2px,#cbbdaa 2px 5px);border:4px solid #a49179}
+.door{width:45%;height:71%;position:relative;background:repeating-linear-gradient(90deg,#4d636c 0 21%,#efe3d3 21% 25%);border:4px solid #fff5de}
+.door:before{content:"";position:absolute;inset:-13px -7px auto;height:13px;background:repeating-linear-gradient(90deg,#ae9983 0 3px,#eee5d9 3px 6px);box-shadow:0 4px 5px #301f1444}
+.base:after{height:85%;background:repeating-linear-gradient(90deg,#403f3d66 0 2px,transparent 2px 7px),linear-gradient(90deg,#797975 48%,#373b3c 48% 52%,#797975 52%)}
+.mezzanine .unit strong{font:600 14px Arial;letter-spacing:0;padding:4px}
+#house:not(.listing) .mezzanine{
+  align-items:center;justify-content:space-between;padding:0 2%;height:93px;
+  background:linear-gradient(#c8b8a4,#e3d7c5);border-top:8px solid #90765c;
+}
+#house:not(.listing) .mezzanine .unit{width:70%;height:100%;background:none}
+#house:not(.listing) .mezzanine button{
+  position:relative;width:100%;height:74%;background:none;box-shadow:none;
+  border:2px solid transparent;isolation:isolate;
+}
+.windows{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;z-index:-1}
+.windows i{border:3px solid #eae1d4;box-shadow:inset 2px 4px 5px #221b17a6,0 2px 2px #6b554b77;
+  background:repeating-linear-gradient(90deg,#eee7db88 0 1px,transparent 1px 10px),
+  repeating-linear-gradient(#eee7db99 0 1px,transparent 1px 8px),linear-gradient(135deg,#3f4b53,#8d9899)}
+.windows i:nth-child(2){background:repeating-linear-gradient(#82796e 0 2px,#a69886 2px 4px)}
+.mezzanine .unit small{width:fit-content;margin:2px auto 0;padding:0 6px}
+.office{width:27%;height:66%;flex-direction:column;justify-content:center;gap:2px;
+  background:#fff9ec;border:3px solid #867864;outline:1px solid #fff4dc;
+  box-shadow:0 2px 3px #59432a55;text-align:center;font-size:12px}
+.office strong{font:bold clamp(11px,1vw,16px) Georgia;letter-spacing:0;color:#855f1c}
+.office:hover,.office:focus-visible{outline:3px solid var(--gold);transform:translateY(-2px)}
+.floor{height:clamp(88px,7.2vw,108px)}
+.base{height:84px}
+.unit button{width:85%;height:76%;border-radius:4px}
+.unit button:hover,.unit button:focus-visible{box-shadow:0 0 0 3px #a07828,0 6px 18px #422b2580;transform:translateY(-3px)}
+#house{padding-top:30px}
+#house .floor:not(.mezzanine){border-bottom:3px solid #ceb799;box-shadow:inset 0 9px 13px #573f2d36,0 4px 7px #35221640}
+#house .unit{background:repeating-linear-gradient(#a88d6321 0 1px,transparent 1px 17px),linear-gradient(102deg,#fffaf0,#ebd6b9)}
+#house .floor:not(.mezzanine) button{
+ background:linear-gradient(90deg,transparent 48%,#faf0de 48% 52%,transparent 52%),linear-gradient(124deg,transparent 28%,#ffffff30 29% 38%,transparent 39% 43%,#ffffff20 44% 49%,transparent 50%),linear-gradient(#405866,#88a9b5 66%,#577078);
+ border-radius:5px;position:relative
+}
+#house .floor:not(.mezzanine) button:after{content:"";position:absolute;inset:auto -8px -7px;height:5px;background:#fff6df;box-shadow:0 3px 5px #39271966;pointer-events:none}
+#house .unit strong{border-radius:9px;min-width:32px;padding:4px 8px;text-align:center;font:700 18px/1.3 Inter,sans-serif}
+#house .balcony{border-width:6px;box-shadow:inset 0 7px 10px #281b1b70}
+#house .balcony:after{inset:47% -8px 0;border:2px solid #f5eada;border-bottom:9px solid #bca084;background:linear-gradient(118deg,#a5c8d2ce 34%,#eaf7fbbe 35% 48%,#a4bfcdcc 49%);box-shadow:0 4px 6px #41231666}
+#house .balcony:before{content:"";position:absolute;inset:46% -8px auto;height:3px;background:#68574c;z-index:1}
+#house .office{background:linear-gradient(145deg,#921f51,#5e0b32);border:2px solid #e4c17f;color:white;border-radius:4px;min-height:46px}
+#house .office strong{color:#ffe7af}
+#house button,#house .office{touch-action:manipulation}
+#house button:active{transform:scale(.95)}
+#house button:focus-visible{outline:3px solid #7a1040;outline-offset:3px}
+@media(max-width:800px){
+ #house .unit button:before{content:"";position:absolute;inset:-7px -5px}
+ #house .office strong{font-size:clamp(10px,3vw,14px)}
+}

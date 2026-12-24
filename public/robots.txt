@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://immobilier-albaraka-nador.netlify.app/sitemap.xml

@@ -1,0 +1,24 @@
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/sw.js
+  Cache-Control: no-cache
+
+/1/*
+  Cache-Control: public, max-age=86400
+
+/2/*
+  Cache-Control: public, max-age=86400
+
+/3/*
+  Cache-Control: public, max-age=86400
+
+/4/*
+  Cache-Control: public, max-age=86400

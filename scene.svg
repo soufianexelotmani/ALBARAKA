@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" preserveAspectRatio="none">
+<defs>
+<path id="leaf" d="M0 0Q-60-42-91 31Q-75 14-68 17L-62 9L-61 14L-44 5L-39-3L-39 3Z"/>
+<g id="palm">
+<path fill="#967451" d="M-6 0Q9-125 0-230Q19-120 10 0"/>
+<g transform="translate(0 -225)" fill="#537966">
+<use href="#leaf"/><use href="#leaf" transform="rotate(42)"/><use href="#leaf" transform="rotate(83)"/><use href="#leaf" transform="scale(-1 1)"/><use href="#leaf" transform="scale(-1 1) rotate(55)"/>
+<g fill="#78936c"><use href="#leaf" transform="rotate(-37)"/><use href="#leaf" transform="scale(-1 1) rotate(-39)"/></g></g></g>
+</defs>
+<path fill="#b3c9c5" d="M0 290L60 263L150 325H440L590 250L600 254V500H0"/>
+<path fill="#e4cdb0" d="M0 385L145 315H500L600 354V500H0"/>
+<use href="#palm" transform="translate(34 500) scale(.79)"/>
+<use href="#palm" transform="translate(570 500) scale(.98)"/>
+<path fill="#667e56" d="M0 430Q27 392 52 445Q74 412 100 450H510Q529 400 564 443Q592 416 600 429V500H0"/>
+<path fill="#d4bd96" d="M0 478H600V500H0Z"/>
+</svg>

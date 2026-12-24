@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Baraka · Aperçu mobile</title>
+<link rel="icon" href="logo.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:280px 1fr;height:100dvh;color:#472b32;background:#efece6;font:15px/1.5 system-ui}
+aside{padding:24px;background:#fefdf9;border-inline-end:1px solid #ded7c9;overflow:auto}
+h1{font:normal 29px Georgia;color:#7a1040;margin:12px 0}
+select,button,a{color:#7a1040;border:1px solid #d9cebf;background:#fffefa;border-radius:10px;font:inherit;padding:10px;width:100%;cursor:pointer}
+label{display:block;font-weight:600;margin:16px 0 6px}
+button{margin:16px 0;background:#7a1040;color:white}
+a{display:block;text-align:center;text-decoration:none}
+small{display:block;margin-top:12px;color:#786758}
+main{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(#fffdf8,#e6dfd3)}
+iframe{position:absolute;left:50%;top:50%;transform-origin:center;box-sizing:content-box;background:white;border:9px solid #2e2427;border-radius:32px;box-shadow:0 25px 70px #4f2c2d40}
+@media(max-width:720px){
+body{grid-template-columns:100%;grid-template-rows:auto 1fr}
+aside{display:grid;grid-template-columns:1fr 1fr;padding:8px;gap:6px}
+img,h1,small,label{display:none}
+select,button,a{min-width:0;margin:0;padding:6px;font-size:13px}
+}
+</style>
+<aside>
+<img src="logo.svg" width="60" alt="Immobilier Al Baraka">
+<h1>Aperçu mobile</h1>
+<label for="size">Format de l’écran</label>
+<select id="size" aria-label="Format de l’écran">
+<option>320 × 568</option><option>360 × 740</option><option>375 × 667</option><option selected>390 × 844</option><option>412 × 915</option><option>430 × 932</option><option>768 × 1024</option>
+</select>
+<label for="page">Accès rapide</label>
+<select id="page" aria-label="Accès rapide">
+<option value="index">Accueil</option><option value="index#choose">Façade</option><option value="appartements">Catalogue</option>
+<option value="1">Appartement 1</option><option value="2">Appartement 2</option><option value="3">Appartement 3</option><option value="4">Appartement 4</option><option value="5">Appartement 5</option><option value="6">Appartement 6</option><option value="M">Appartement M</option>
+<option value="agence">Agence</option><option value="index#access">Localisation</option><option value="confidentialite">Confidentialité</option>
+</select>
+<button id="rotate">Pivoter l’écran ↻</button>
+<a id="open" href="fr/index.html" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a>
+<small>Utilisez le site dans le cadre pour tester la navigation et les trois langues. Les dimensions sont simulées dans votre navigateur PC.</small>
+<small id="scale"></small>
+</aside>
+<main><iframe title="Site mobile Al Baraka"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),stage=document.querySelector('main')
+const size=document.querySelector('#size'),page=document.querySelector('#page')
+let landscape=false
+function resize(){
+ const dimensions=size.value.split(' × ').map(Number)
+ const [w,h]=landscape?dimensions.reverse():dimensions
+ const factor=Math.min(1,(stage.clientWidth-28)/(w+18),(stage.clientHeight-28)/(h+18))
+ frame.width=w;frame.height=h
+ frame.style.transform=`translate(-50%,-50%) scale(${factor})`
+ document.querySelector('#scale').textContent=`${w} × ${h} px · zoom ${Math.round(factor*100)} %`
+}
+size.onchange=resize
+document.querySelector('#rotate').onclick=()=>{landscape=!landscape;resize()}
+frame.onload=()=>{
+ try{
+  const doc=frame.contentDocument
+  if(!doc?.body.dataset.page)return
+  const key=doc.body.dataset.page+doc.location.hash
+  page.value=[...page.options].some(o=>o.value===key)?key:doc.body.dataset.page
+  frame.dataset.current=doc.documentElement.lang
+  const refresh=()=>document.querySelector('#open').href=frame.contentWindow.location.href
+  refresh()
+  for(const ev of ['click','change'])doc.addEventListener(ev,()=>queueMicrotask(refresh))
+  doc.addEventListener('click',event=>{
+   const link=event.target.closest('a[href]')
+    if(link?.hostname==='wa.me'){
+     event.preventDefault()
+     alert(new URL(link.href).searchParams.get('text')||'Simulation WhatsApp')
+    }else if(link&&/^(https:|tel:)/.test(link.protocol))link.target='_blank'
+  })
+ }catch{}
+}
+page.onchange=()=>{
+ const [key,hash]=page.value.split('#')
+ const dest=new URL(`${frame.dataset.current||'fr'}/${key}.html`,location.href)
+ try{dest.search=frame.contentWindow.location.search}catch{}
+ dest.hash=hash||''
+ frame.src=dest.href
+}
+new ResizeObserver(resize).observe(stage)
+resize()
+frame.src='fr/index.html'
+</script>
+</html>
